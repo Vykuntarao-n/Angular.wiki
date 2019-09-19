@@ -94,14 +94,18 @@ db.customers.find().sort({"last_name") : 1 ) ;
 db.customers.find().count() ; 
 ```
 
-* limit 
+* Limit 
 ```
 db.customers.find().limit(4) ; 
 ```
 
 * ForEach
-db.customers.find().forEach(finction(doc) { print ("First Name " doc.first_nam)  }) ; 
-
+```
+db.customers.find().forEach( 
+                  function(doc) {
+                     print ("First Name " doc.first_name)  
+}) ; 
+```
 
 
 
