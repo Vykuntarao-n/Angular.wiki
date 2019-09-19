@@ -107,8 +107,21 @@ db.customers.find().forEach(
 }) ; 
 ```
 
+* Group By 
 
+```
+db.customer.aggregate([
+		{"$group" : {_id:{first_name:"$first_name"}, count:{$sum:1}}} ])
+	])
+//Sort by “count”, descending order.
 
+db.costumers.aggregate([
+	{"$group" : 
+		{_id:{first_name:"$first_name"}, count:{$sum:1}}
+	}, 
+	{$sort:{"count":-1}}
+])
+```
 
 
 
